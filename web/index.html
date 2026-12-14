@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Closer</title>
+  <meta name="theme-color" content="#edebe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Closer">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Data refreshes on GitHub Pages (GitHub Actions, free), so a copy of this page hosted anywhere
+       else reads its numbers from there; the files next to this page are the fallback (offline, or
+       opened straight from Finder). Plain scripts, loaded in order, no modules. -->
+  <meta name="closer-data" content="https://mg1125.github.io/closer/">
+  <script id="loader">
+  (function () {
+    var meta = document.querySelector('meta[name="closer-data"]');
+    var base = meta ? meta.content : "";
+    var remote = false;
+    try { remote = !!base && /^https?:$/.test(location.protocol) && new URL(base).origin !== location.origin; } catch (e) { remote = false; }
+    var bust = "?t=" + Math.floor(Date.now() / 300000);
+    var queue = [["data.js", true], ["markets.js", true], ["props.js", true], ["odds.js", false], ["app.js", false]];
+    function add(src, done) {
+      var s = document.createElement("script"), fired = false;
+      var finish = function (ok) { if (!fired) { fired = true; clearTimeout(t); done(ok); } };
+      var t = setTimeout(function () { finish(false); }, 6000);
+      s.src = src; s.onload = function () { finish(true); }; s.onerror = function () { finish(false); };
+      document.head.appendChild(s);
+    }
+    function next() {
+      var item = queue.shift();
+      if (!item) return;
+      if (item[1] && remote) add(base + item[0] + bust, function (ok) { if (ok) next(); else add(item[0], next); });
+      else add(item[0], next);
+    }
+    next();
+  })();
+  </script>
+</head>
+<body>
+  <main id="app">
+    <section id="view-slate" class="view" aria-label="Slate"></section>
+    <section id="view-markets" class="view" aria-label="Markets" hidden></section>
+    <section id="view-props" class="view" aria-label="Props" hidden></section>
+    <section id="view-bets" class="view" aria-label="Bets" hidden></section>
+    <section id="view-model" class="view" aria-label="Model" hidden></section>
+    <section id="view-ratings" class="view" aria-label="Ratings" hidden></section>
+  </main>
+
+  <div class="top-fade" aria-hidden="true"></div>
+
+  <!-- Floating controls live outside <main> so nothing fixed sits inside a glass element. -->
+  <nav class="top-bar glass" id="top-bar" aria-label="Filter">
+    <div class="chips" id="chips" role="tablist"></div>
+    <button class="top-bar__btn" id="open-help" type="button" aria-label="How it works">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01" stroke-width="2.4"/></svg>
+    </button>
+    <button class="top-bar__btn" id="open-settings" type="button" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </nav>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden></section>
+
+  <div class="undo-bar glass" id="undo-bar" hidden>
+    <p class="undo-bar__text" id="undo-text" role="status"></p>
+    <button class="undo-bar__btn" type="button" id="undo-btn">Undo</button>
+  </div>
+
+  <nav class="tab-bar glass" id="tab-bar" aria-label="Views">
+    <button class="tab" type="button" data-view="slate" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>Slate</span>
+    </button>
+    <button class="tab" type="button" data-view="markets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+      <span>Markets</span>
+    </button>
+    <button class="tab" type="button" data-view="props">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 4.5l2.5-1.5M19.5 8.5H22"/></svg>
+      <span>Props</span>
+    </button>
+    <button class="tab" type="button" data-view="bets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M14 4v14" stroke-dasharray="2 2.5"/></svg>
+      <span>Bets</span>
+    </button>
+    <button class="tab" type="button" data-view="model">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+      <span>Model</span>
+    </button>
+    <button class="tab" type="button" data-view="ratings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>
+      <span>Ratings</span>
+    </button>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,1677 @@
+{
+ "generated_at": "2026-12-02T14:43:23+00:00",
+ "engine_version": "0.1.0",
+ "production_model": "stack",
+ "policy": {
+  "min_ev": 0.02,
+  "kelly_mult": 0.25,
+  "max_frac": 0.03
+ },
+ "games": [
+  {
+   "id": "2026_13_KC_LA",
+   "sport": "NFL",
+   "start": "2026-12-03T20:15:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "LA",
+    "name": "Rams"
+   },
+   "away": {
+    "abbr": "KC",
+    "name": "Chiefs"
+   },
+   "ml_home": 110,
+   "ml_away": -130,
+   "book": "Consensus",
+   "spread_home": -2.5,
+   "p_market_home": 0.4555,
+   "p_model_home": 0.442,
+   "p_challenger_home": 0.4304,
+   "p_fundamentals_home": 0.5629,
+   "p_spread_home": 0.4579,
+   "total": 42.5,
+   "fair_ml_home": 126,
+   "fair_ml_away": -126,
+   "ev_home": -0.0718,
+   "ev_away": -0.0127,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+1.7 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+1 day home",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_13_CIN_CLE",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "CLE",
+    "name": "Browns"
+   },
+   "away": {
+    "abbr": "CIN",
+    "name": "Bengals"
+   },
+   "ml_home": 250,
+   "ml_away": -308,
+   "book": "Consensus",
+   "spread_home": -6.5,
+   "p_market_home": 0.2654,
+   "p_model_home": 0.2504,
+   "p_challenger_home": 0.3048,
+   "p_fundamentals_home": 0.2595,
+   "p_spread_home": 0.2851,
+   "total": 42.5,
+   "fair_ml_home": 299,
+   "fair_ml_away": -299,
+   "ev_home": -0.1236,
+   "ev_away": -0.007,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-6.4 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-5.6 pts",
+     "detail": "recent games beyond rating"
+    },
+    {
+     "label": "QB change",
+     "value": "Home",
+     "detail": "different starter than last game"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_DET_ATL",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "ATL",
+    "name": "Falcons"
+   },
+   "away": {
+    "abbr": "DET",
+    "name": "Lions"
+   },
+   "ml_home": 210,
+   "ml_away": -257,
+   "book": "Consensus",
+   "spread_home": -5.5,
+   "p_market_home": 0.3013,
+   "p_model_home": 0.2859,
+   "p_challenger_home": 0.292,
+   "p_fundamentals_home": 0.2737,
+   "p_spread_home": 0.3217,
+   "total": 54.5,
+   "fair_ml_home": 250,
+   "fair_ml_away": -250,
+   "ev_home": -0.1137,
+   "ev_away": -0.008,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-6.0 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "2.0% toward home",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-9.3 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_GB_NO",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "NO",
+    "name": "Saints"
+   },
+   "away": {
+    "abbr": "GB",
+    "name": "Packers"
+   },
+   "ml_home": 246,
+   "ml_away": -303,
+   "book": "Consensus",
+   "spread_home": -6.5,
+   "p_market_home": 0.2686,
+   "p_model_home": 0.2541,
+   "p_challenger_home": 0.2287,
+   "p_fundamentals_home": 0.384,
+   "p_spread_home": 0.2886,
+   "total": 43.5,
+   "fair_ml_home": 293,
+   "fair_ml_away": -293,
+   "ev_home": -0.1207,
+   "ev_away": -0.008,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-2.8 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "2.0% toward home",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Rest",
+     "value": "+4 days away",
+     "detail": ""
+    },
+    {
+     "label": "QB change",
+     "value": "Home",
+     "detail": "different starter than last game"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_JAX_CHI",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "CHI",
+    "name": "Bears"
+   },
+   "away": {
+    "abbr": "JAX",
+    "name": "Jaguars"
+   },
+   "ml_home": -181,
+   "ml_away": 152,
+   "book": "Consensus",
+   "spread_home": 3.5,
+   "p_market_home": 0.6237,
+   "p_model_home": 0.6134,
+   "p_challenger_home": 0.6102,
+   "p_fundamentals_home": 0.4574,
+   "p_spread_home": 0.6139,
+   "total": 45.5,
+   "fair_ml_home": -159,
+   "fair_ml_away": 159,
+   "ev_home": -0.0477,
+   "ev_away": -0.0258,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-0.9 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days home",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_13_LAC_TB",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "TB",
+    "name": "Buccaneers"
+   },
+   "away": {
+    "abbr": "LAC",
+    "name": "Chargers"
+   },
+   "ml_home": -365,
+   "ml_away": 292,
+   "book": "Consensus",
+   "spread_home": 7.0,
+   "p_market_home": 0.7649,
+   "p_model_home": 0.7606,
+   "p_challenger_home": 0.7836,
+   "p_fundamentals_home": 0.7202,
+   "p_spread_home": 0.7368,
+   "total": 40.5,
+   "fair_ml_home": -318,
+   "fair_ml_away": 318,
+   "ev_home": -0.031,
+   "ev_away": -0.0615,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+6.1 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "2.8% toward away",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Rest",
+     "value": "+1 day away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+6.2 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_SF_NYG",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "NYG",
+    "name": "Giants"
+   },
+   "away": {
+    "abbr": "SF",
+    "name": "49ers"
+   },
+   "ml_home": 235,
+   "ml_away": -287,
+   "book": "Consensus",
+   "spread_home": -6.5,
+   "p_market_home": 0.2785,
+   "p_model_home": 0.2634,
+   "p_challenger_home": 0.2497,
+   "p_fundamentals_home": 0.296,
+   "p_spread_home": 0.294,
+   "total": 45.5,
+   "fair_ml_home": 280,
+   "fair_ml_away": -280,
+   "ev_home": -0.1175,
+   "ev_away": -0.0068,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-5.3 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "QB change",
+     "value": "Away",
+     "detail": "different starter than last game"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_WAS_TEN",
+   "sport": "NFL",
+   "start": "2026-12-06T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "TEN",
+    "name": "Titans"
+   },
+   "away": {
+    "abbr": "WAS",
+    "name": "Commanders"
+   },
+   "ml_home": 187,
+   "ml_away": -224,
+   "book": "Consensus",
+   "spread_home": -4.5,
+   "p_market_home": 0.3285,
+   "p_model_home": 0.313,
+   "p_challenger_home": 0.3638,
+   "p_fundamentals_home": 0.2937,
+   "p_spread_home": 0.3447,
+   "total": 44.5,
+   "fair_ml_home": 220,
+   "fair_ml_away": -220,
+   "ev_home": -0.1018,
+   "ev_away": -0.0063,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-5.4 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-6.8 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_MIA_DEN",
+   "sport": "NFL",
+   "start": "2026-12-06T16:05:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "DEN",
+    "name": "Broncos"
+   },
+   "away": {
+    "abbr": "MIA",
+    "name": "Dolphins"
+   },
+   "ml_home": -2500,
+   "ml_away": 1160,
+   "book": "Consensus",
+   "spread_home": 16.5,
+   "p_market_home": 0.9411,
+   "p_model_home": 0.9416,
+   "p_challenger_home": 0.9508,
+   "p_fundamentals_home": 0.7971,
+   "p_spread_home": 0.8912,
+   "total": 36.5,
+   "fair_ml_home": -1613,
+   "fair_ml_away": 1613,
+   "ev_home": -0.0207,
+   "ev_away": -0.2645,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+8.7 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "5.0% toward away",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Rest",
+     "value": "+2 days home",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+3.1 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_PHI_ARI",
+   "sport": "NFL",
+   "start": "2026-12-06T16:05:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "ARI",
+    "name": "Cardinals"
+   },
+   "away": {
+    "abbr": "PHI",
+    "name": "Eagles"
+   },
+   "ml_home": 171,
+   "ml_away": -204,
+   "book": "Consensus",
+   "spread_home": -4.5,
+   "p_market_home": 0.349,
+   "p_model_home": 0.3339,
+   "p_challenger_home": 0.335,
+   "p_fundamentals_home": 0.4034,
+   "p_spread_home": 0.3422,
+   "total": 38.5,
+   "fair_ml_home": 199,
+   "fair_ml_away": -199,
+   "ev_home": -0.0951,
+   "ev_away": -0.0074,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-2.3 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-3.8 pts",
+     "detail": "recent games beyond rating"
+    },
+    {
+     "label": "QB change",
+     "value": "Home",
+     "detail": "different starter than last game"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_BUF_NE",
+   "sport": "NFL",
+   "start": "2026-12-06T16:25:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "NE",
+    "name": "Patriots"
+   },
+   "away": {
+    "abbr": "BUF",
+    "name": "Bills"
+   },
+   "ml_home": 373,
+   "ml_away": -484,
+   "book": "Consensus",
+   "spread_home": -9.5,
+   "p_market_home": 0.1913,
+   "p_model_home": 0.1786,
+   "p_challenger_home": 0.192,
+   "p_fundamentals_home": 0.3407,
+   "p_spread_home": 0.2067,
+   "total": 42.5,
+   "fair_ml_home": 460,
+   "fair_ml_away": -460,
+   "ev_home": -0.1553,
+   "ev_away": -0.0089,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-4.0 pts",
+     "detail": "\u00b14.1 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-6.9 pts",
+     "detail": "recent games beyond rating"
+    },
+    {
+     "label": "QB change",
+     "value": "Home",
+     "detail": "different starter than last game"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_CAR_MIN",
+   "sport": "NFL",
+   "start": "2026-12-06T16:25:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "MIN",
+    "name": "Vikings"
+   },
+   "away": {
+    "abbr": "CAR",
+    "name": "Panthers"
+   },
+   "ml_home": -269,
+   "ml_away": 221,
+   "book": "Consensus",
+   "spread_home": 6.5,
+   "p_market_home": 0.7087,
+   "p_model_home": 0.7023,
+   "p_challenger_home": 0.687,
+   "p_fundamentals_home": 0.6627,
+   "p_spread_home": 0.7105,
+   "total": 43.5,
+   "fair_ml_home": -236,
+   "fair_ml_away": 236,
+   "ev_home": -0.0367,
+   "ev_away": -0.0442,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+4.4 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+1 day home",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-2.5 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_13_HOU_PIT",
+   "sport": "NFL",
+   "start": "2026-12-06T20:20:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "PIT",
+    "name": "Steelers"
+   },
+   "away": {
+    "abbr": "HOU",
+    "name": "Texans"
+   },
+   "ml_home": 116,
+   "ml_away": -136,
+   "book": "Consensus",
+   "spread_home": -2.5,
+   "p_market_home": 0.4433,
+   "p_model_home": 0.4293,
+   "p_challenger_home": 0.4158,
+   "p_fundamentals_home": 0.4941,
+   "p_spread_home": 0.4405,
+   "total": 39.5,
+   "fair_ml_home": 133,
+   "fair_ml_away": -133,
+   "ev_home": -0.0727,
+   "ev_away": -0.0097,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-0.0 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+2 days home",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_13_DAL_SEA",
+   "sport": "NFL",
+   "start": "2026-12-07T20:15:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "SEA",
+    "name": "Seahawks"
+   },
+   "away": {
+    "abbr": "DAL",
+    "name": "Cowboys"
+   },
+   "ml_home": -299,
+   "ml_away": 243,
+   "book": "Consensus",
+   "spread_home": 6.5,
+   "p_market_home": 0.7289,
+   "p_model_home": 0.7234,
+   "p_challenger_home": 0.7439,
+   "p_fundamentals_home": 0.7272,
+   "p_spread_home": 0.7203,
+   "total": 51.5,
+   "fair_ml_home": -262,
+   "fair_ml_away": 262,
+   "ev_home": -0.0346,
+   "ev_away": -0.0514,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+6.3 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_14_MIN_NE",
+   "sport": "NFL",
+   "start": "2026-12-10T20:15:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "NE",
+    "name": "Patriots"
+   },
+   "away": {
+    "abbr": "MIN",
+    "name": "Vikings"
+   },
+   "ml_home": 195,
+   "ml_away": -235,
+   "book": "Consensus",
+   "spread_home": -6.0,
+   "p_market_home": 0.3187,
+   "p_model_home": 0.3043,
+   "p_challenger_home": 0.2854,
+   "p_fundamentals_home": 0.5023,
+   "p_spread_home": 0.3131,
+   "total": 39.5,
+   "fair_ml_home": 229,
+   "fair_ml_away": -229,
+   "ev_home": -0.1023,
+   "ev_away": -0.0083,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+0.2 pts",
+     "detail": "\u00b14.3 uncertainty"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_ATL_CLE",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "CLE",
+    "name": "Browns"
+   },
+   "away": {
+    "abbr": "ATL",
+    "name": "Falcons"
+   },
+   "ml_home": -115,
+   "ml_away": -102,
+   "book": "Consensus",
+   "spread_home": 1.5,
+   "p_market_home": 0.515,
+   "p_model_home": 0.5023,
+   "p_challenger_home": 0.5127,
+   "p_fundamentals_home": 0.5311,
+   "p_spread_home": 0.5134,
+   "total": 40.5,
+   "fair_ml_home": -101,
+   "fair_ml_away": 101,
+   "ev_home": -0.0609,
+   "ev_away": -0.0144,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+0.9 pts",
+     "detail": "\u00b14.4 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+5.0 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_CHI_MIA",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "MIA",
+    "name": "Dolphins"
+   },
+   "away": {
+    "abbr": "CHI",
+    "name": "Bears"
+   },
+   "ml_home": 770,
+   "ml_away": -1240,
+   "book": "Consensus",
+   "spread_home": -15.5,
+   "p_market_home": 0.0948,
+   "p_model_home": 0.0862,
+   "p_challenger_home": 0.1137,
+   "p_fundamentals_home": 0.1994,
+   "p_spread_home": 0.1181,
+   "total": 44.5,
+   "fair_ml_home": 1060,
+   "fair_ml_away": -1060,
+   "ev_home": -0.2503,
+   "ev_away": -0.0125,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-8.6 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "2.3% toward home",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-8.2 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_DEN_NYJ",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "NYJ",
+    "name": "Jets"
+   },
+   "away": {
+    "abbr": "DEN",
+    "name": "Broncos"
+   },
+   "ml_home": 149,
+   "ml_away": -178,
+   "book": "Consensus",
+   "spread_home": -3.5,
+   "p_market_home": 0.3807,
+   "p_model_home": 0.365,
+   "p_challenger_home": 0.3896,
+   "p_fundamentals_home": 0.2889,
+   "p_spread_home": 0.3811,
+   "total": 42.5,
+   "fair_ml_home": 174,
+   "fair_ml_away": -174,
+   "ev_home": -0.0912,
+   "ev_away": -0.0082,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-5.5 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+7 days home",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_14_HOU_WAS",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "WAS",
+    "name": "Commanders"
+   },
+   "away": {
+    "abbr": "HOU",
+    "name": "Texans"
+   },
+   "ml_home": 115,
+   "ml_away": -136,
+   "book": "Consensus",
+   "spread_home": -2.5,
+   "p_market_home": 0.4444,
+   "p_model_home": 0.4299,
+   "p_challenger_home": 0.4194,
+   "p_fundamentals_home": 0.399,
+   "p_spread_home": 0.4502,
+   "total": 46.5,
+   "fair_ml_home": 133,
+   "fair_ml_away": -133,
+   "ev_home": -0.0758,
+   "ev_away": -0.0107,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-2.4 pts",
+     "detail": "\u00b14.3 uncertainty"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_IND_PHI",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "PHI",
+    "name": "Eagles"
+   },
+   "away": {
+    "abbr": "IND",
+    "name": "Colts"
+   },
+   "ml_home": -186,
+   "ml_away": 156,
+   "book": "Consensus",
+   "spread_home": 3.5,
+   "p_market_home": 0.6299,
+   "p_model_home": 0.6204,
+   "p_challenger_home": 0.5991,
+   "p_fundamentals_home": 0.5811,
+   "p_spread_home": 0.6304,
+   "total": 42.5,
+   "fair_ml_home": -163,
+   "fair_ml_away": 163,
+   "ev_home": -0.046,
+   "ev_away": -0.0283,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+2.2 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+7 days away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+2.7 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_KC_CIN",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "CIN",
+    "name": "Bengals"
+   },
+   "away": {
+    "abbr": "KC",
+    "name": "Chiefs"
+   },
+   "ml_home": -124,
+   "ml_away": 105,
+   "book": "Consensus",
+   "spread_home": 1.5,
+   "p_market_home": 0.5329,
+   "p_model_home": 0.5206,
+   "p_challenger_home": 0.4869,
+   "p_fundamentals_home": 0.521,
+   "p_spread_home": 0.5256,
+   "total": 49.5,
+   "fair_ml_home": -109,
+   "fair_ml_away": 109,
+   "ev_home": -0.0596,
+   "ev_away": -0.0172,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+0.7 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_14_NO_CAR",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "CAR",
+    "name": "Panthers"
+   },
+   "away": {
+    "abbr": "NO",
+    "name": "Saints"
+   },
+   "ml_home": -296,
+   "ml_away": 241,
+   "book": "Consensus",
+   "spread_home": 6.5,
+   "p_market_home": 0.7271,
+   "p_model_home": 0.7212,
+   "p_challenger_home": 0.7253,
+   "p_fundamentals_home": 0.6481,
+   "p_spread_home": 0.7206,
+   "total": 44.5,
+   "fair_ml_home": -259,
+   "fair_ml_away": 259,
+   "ev_home": -0.0352,
+   "ev_away": -0.0492,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+4.0 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+3.7 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_TB_BAL",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "BAL",
+    "name": "Ravens"
+   },
+   "away": {
+    "abbr": "TB",
+    "name": "Buccaneers"
+   },
+   "ml_home": -128,
+   "ml_away": 109,
+   "book": "Consensus",
+   "spread_home": 1.5,
+   "p_market_home": 0.5415,
+   "p_model_home": 0.5291,
+   "p_challenger_home": 0.5316,
+   "p_fundamentals_home": 0.485,
+   "p_spread_home": 0.5354,
+   "total": 43.5,
+   "fair_ml_home": -112,
+   "fair_ml_away": 112,
+   "ev_home": -0.0575,
+   "ev_away": -0.0159,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-0.2 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+7 days home",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-4.0 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_TEN_DET",
+   "sport": "NFL",
+   "start": "2026-12-13T13:00:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "DET",
+    "name": "Lions"
+   },
+   "away": {
+    "abbr": "TEN",
+    "name": "Titans"
+   },
+   "ml_home": -850,
+   "ml_away": 585,
+   "book": "Consensus",
+   "spread_home": 12.5,
+   "p_market_home": 0.8744,
+   "p_model_home": 0.874,
+   "p_challenger_home": 0.8891,
+   "p_fundamentals_home": 0.8745,
+   "p_spread_home": 0.8392,
+   "total": 54.5,
+   "fair_ml_home": -694,
+   "fair_ml_away": 694,
+   "ev_home": -0.0232,
+   "ev_away": -0.1369,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+12.4 pts",
+     "detail": "\u00b14.4 uncertainty"
+    },
+    {
+     "label": "Spread vs moneyline",
+     "value": "3.5% toward away",
+     "detail": "the spread market prices this side higher than the moneyline does"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+7.5 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_LAC_LV",
+   "sport": "NFL",
+   "start": "2026-12-13T16:05:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "LV",
+    "name": "Raiders"
+   },
+   "away": {
+    "abbr": "LAC",
+    "name": "Chargers"
+   },
+   "ml_home": -164,
+   "ml_away": 138,
+   "book": "Consensus",
+   "spread_home": 3.0,
+   "p_market_home": 0.6005,
+   "p_model_home": 0.5905,
+   "p_challenger_home": 0.6131,
+   "p_fundamentals_home": 0.6164,
+   "p_spread_home": 0.6014,
+   "total": 42.5,
+   "fair_ml_home": -144,
+   "fair_ml_away": 144,
+   "ev_home": -0.0495,
+   "ev_away": -0.0253,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+3.1 pts",
+     "detail": "\u00b14.2 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+7 days home",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+5.6 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_LA_SF",
+   "sport": "NFL",
+   "start": "2026-12-13T16:25:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "SF",
+    "name": "49ers"
+   },
+   "away": {
+    "abbr": "LA",
+    "name": "Rams"
+   },
+   "ml_home": -179,
+   "ml_away": 150,
+   "book": "Consensus",
+   "spread_home": 3.5,
+   "p_market_home": 0.6208,
+   "p_model_home": 0.6111,
+   "p_challenger_home": 0.5856,
+   "p_fundamentals_home": 0.5838,
+   "p_spread_home": 0.6191,
+   "total": 46.5,
+   "fair_ml_home": -157,
+   "fair_ml_away": 157,
+   "ev_home": -0.0475,
+   "ev_away": -0.0278,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+2.3 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+3 days away",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "2026_14_NYG_SEA",
+   "sport": "NFL",
+   "start": "2026-12-13T16:25:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "SEA",
+    "name": "Seahawks"
+   },
+   "away": {
+    "abbr": "NYG",
+    "name": "Giants"
+   },
+   "ml_home": -320,
+   "ml_away": 259,
+   "book": "Consensus",
+   "spread_home": 7.0,
+   "p_market_home": 0.7417,
+   "p_model_home": 0.7366,
+   "p_challenger_home": 0.7446,
+   "p_fundamentals_home": 0.7192,
+   "p_spread_home": 0.7352,
+   "total": 41.5,
+   "fair_ml_home": -280,
+   "fair_ml_away": 280,
+   "ev_home": -0.0332,
+   "ev_away": -0.0543,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+6.1 pts",
+     "detail": "\u00b14.4 uncertainty"
+    },
+    {
+     "label": "Rest",
+     "value": "+1 day away",
+     "detail": ""
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-2.5 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_BUF_GB",
+   "sport": "NFL",
+   "start": "2026-12-13T20:20:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "GB",
+    "name": "Packers"
+   },
+   "away": {
+    "abbr": "BUF",
+    "name": "Bills"
+   },
+   "ml_home": 128,
+   "ml_away": -152,
+   "book": "Consensus",
+   "spread_home": -3.0,
+   "p_market_home": 0.4177,
+   "p_model_home": 0.4023,
+   "p_challenger_home": 0.4508,
+   "p_fundamentals_home": 0.3019,
+   "p_spread_home": 0.4202,
+   "total": 46.5,
+   "fair_ml_home": 149,
+   "fair_ml_away": -149,
+   "ev_home": -0.0827,
+   "ev_away": -0.0091,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "-5.1 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "-6.6 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  },
+  {
+   "id": "2026_14_PIT_JAX",
+   "sport": "NFL",
+   "start": "2026-12-14T20:15:00-05:00",
+   "season": 2026,
+   "home": {
+    "abbr": "JAX",
+    "name": "Jaguars"
+   },
+   "away": {
+    "abbr": "PIT",
+    "name": "Steelers"
+   },
+   "ml_home": -317,
+   "ml_away": 257,
+   "book": "Consensus",
+   "spread_home": 7.0,
+   "p_market_home": 0.74,
+   "p_model_home": 0.7348,
+   "p_challenger_home": 0.7253,
+   "p_fundamentals_home": 0.708,
+   "p_spread_home": 0.737,
+   "total": 42.5,
+   "fair_ml_home": -277,
+   "fair_ml_away": 277,
+   "ev_home": -0.0334,
+   "ev_away": -0.0533,
+   "pick": null,
+   "drivers": [
+    {
+     "label": "Rating gap",
+     "value": "+5.7 pts",
+     "detail": "\u00b14.3 uncertainty"
+    },
+    {
+     "label": "Form vs rating",
+     "value": "+2.2 pts",
+     "detail": "recent games beyond rating"
+    }
+   ]
+  }
+ ],
+ "ratings": {
+  "NFL": {
+   "as_of": "2026-11-30",
+   "home_edge_pts": 1.13,
+   "teams": [
+    {
+     "abbr": "BUF",
+     "name": "Bills",
+     "rating": 6.8,
+     "sd": 2.95
+    },
+    {
+     "abbr": "SF",
+     "name": "49ers",
+     "rating": 6.21,
+     "sd": 2.97
+    },
+    {
+     "abbr": "JAX",
+     "name": "Jaguars",
+     "rating": 6.09,
+     "sd": 2.98
+    },
+    {
+     "abbr": "LA",
+     "name": "Rams",
+     "rating": 5.09,
+     "sd": 2.99
+    },
+    {
+     "abbr": "SEA",
+     "name": "Seahawks",
+     "rating": 4.7,
+     "sd": 2.99
+    },
+    {
+     "abbr": "KC",
+     "name": "Chiefs",
+     "rating": 4.51,
+     "sd": 2.96
+    },
+    {
+     "abbr": "CIN",
+     "name": "Bengals",
+     "rating": 4.04,
+     "sd": 2.96
+    },
+    {
+     "abbr": "CHI",
+     "name": "Bears",
+     "rating": 4.01,
+     "sd": 2.98
+    },
+    {
+     "abbr": "DET",
+     "name": "Lions",
+     "rating": 3.8,
+     "sd": 2.97
+    },
+    {
+     "abbr": "HOU",
+     "name": "Texans",
+     "rating": 2.66,
+     "sd": 2.97
+    },
+    {
+     "abbr": "MIN",
+     "name": "Vikings",
+     "rating": 2.6,
+     "sd": 2.96
+    },
+    {
+     "abbr": "DEN",
+     "name": "Broncos",
+     "rating": 1.85,
+     "sd": 2.98
+    },
+    {
+     "abbr": "NE",
+     "name": "Patriots",
+     "rating": 1.66,
+     "sd": 2.97
+    },
+    {
+     "abbr": "PIT",
+     "name": "Steelers",
+     "rating": 1.51,
+     "sd": 2.98
+    },
+    {
+     "abbr": "GB",
+     "name": "Packers",
+     "rating": 0.52,
+     "sd": 3.0
+    },
+    {
+     "abbr": "NYG",
+     "name": "Giants",
+     "rating": -0.23,
+     "sd": 2.98
+    },
+    {
+     "abbr": "DAL",
+     "name": "Cowboys",
+     "rating": -0.45,
+     "sd": 2.92
+    },
+    {
+     "abbr": "CAR",
+     "name": "Panthers",
+     "rating": -0.63,
+     "sd": 2.96
+    },
+    {
+     "abbr": "TB",
+     "name": "Buccaneers",
+     "rating": -0.82,
+     "sd": 2.99
+    },
+    {
+     "abbr": "WAS",
+     "name": "Commanders",
+     "rating": -0.92,
+     "sd": 2.98
+    },
+    {
+     "abbr": "BAL",
+     "name": "Ravens",
+     "rating": -2.2,
+     "sd": 2.91
+    },
+    {
+     "abbr": "PHI",
+     "name": "Eagles",
+     "rating": -2.81,
+     "sd": 2.99
+    },
+    {
+     "abbr": "ATL",
+     "name": "Falcons",
+     "rating": -3.32,
+     "sd": 2.99
+    },
+    {
+     "abbr": "NO",
+     "name": "Saints",
+     "rating": -3.45,
+     "sd": 2.97
+    },
+    {
+     "abbr": "CLE",
+     "name": "Browns",
+     "rating": -3.54,
+     "sd": 2.99
+    },
+    {
+     "abbr": "LV",
+     "name": "Raiders",
+     "rating": -3.79,
+     "sd": 2.91
+    },
+    {
+     "abbr": "IND",
+     "name": "Colts",
+     "rating": -3.87,
+     "sd": 2.92
+    },
+    {
+     "abbr": "NYJ",
+     "name": "Jets",
+     "rating": -4.82,
+     "sd": 2.92
+    },
+    {
+     "abbr": "MIA",
+     "name": "Dolphins",
+     "rating": -5.74,
+     "sd": 2.97
+    },
+    {
+     "abbr": "LAC",
+     "name": "Chargers",
+     "rating": -5.76,
+     "sd": 2.96
+    },
+    {
+     "abbr": "ARI",
+     "name": "Cardinals",
+     "rating": -6.27,
+     "sd": 2.92
+    },
+    {
+     "abbr": "TEN",
+     "name": "Titans",
+     "rating": -7.43,
+     "sd": 2.99
+    }
+   ]
+  },
+  "NBA": {
+   "as_of": "2026-01-07",
+   "home_edge_pts": 1.8,
+   "teams": [
+    {
+     "abbr": "OKC",
+     "name": "Thunder",
+     "rating": 8.88,
+     "sd": 1.98
+    },
+    {
+     "abbr": "HOU",
+     "name": "Rockets",
+     "rating": 5.93,
+     "sd": 2.03
+    },
+    {
+     "abbr": "BOS",
+     "name": "Celtics",
+     "rating": 5.4,
+     "sd": 2.02
+    },
+    {
+     "abbr": "DET",
+     "name": "Pistons",
+     "rating": 5.04,
+     "sd": 2.0
+    },
+    {
+     "abbr": "DEN",
+     "name": "Nuggets",
+     "rating": 4.19,
+     "sd": 1.98
+    },
+    {
+     "abbr": "MIN",
+     "name": "Timberwolves",
+     "rating": 4.16,
+     "sd": 2.0
+    },
+    {
+     "abbr": "SAS",
+     "name": "Spurs",
+     "rating": 3.42,
+     "sd": 1.98
+    },
+    {
+     "abbr": "NYK",
+     "name": "Knicks",
+     "rating": 2.98,
+     "sd": 1.97
+    },
+    {
+     "abbr": "PHX",
+     "name": "Suns",
+     "rating": 2.54,
+     "sd": 2.01
+    },
+    {
+     "abbr": "CLE",
+     "name": "Cavaliers",
+     "rating": 2.32,
+     "sd": 2.0
+    },
+    {
+     "abbr": "GSW",
+     "name": "Warriors",
+     "rating": 1.87,
+     "sd": 1.99
+    },
+    {
+     "abbr": "MIA",
+     "name": "Heat",
+     "rating": 1.69,
+     "sd": 2.0
+    },
+    {
+     "abbr": "TOR",
+     "name": "Raptors",
+     "rating": 0.4,
+     "sd": 2.0
+    },
+    {
+     "abbr": "ORL",
+     "name": "Magic",
+     "rating": 0.15,
+     "sd": 1.99
+    },
+    {
+     "abbr": "LAC",
+     "name": "Clippers",
+     "rating": 0.15,
+     "sd": 2.02
+    },
+    {
+     "abbr": "PHI",
+     "name": "76ers",
+     "rating": 0.08,
+     "sd": 2.03
+    },
+    {
+     "abbr": "LAL",
+     "name": "Lakers",
+     "rating": -0.29,
+     "sd": 2.03
+    },
+    {
+     "abbr": "MEM",
+     "name": "Grizzlies",
+     "rating": -0.63,
+     "sd": 2.0
+    },
+    {
+     "abbr": "ATL",
+     "name": "Hawks",
+     "rating": -1.11,
+     "sd": 1.97
+    },
+    {
+     "abbr": "POR",
+     "name": "Trail Blazers",
+     "rating": -1.17,
+     "sd": 1.98
+    },
+    {
+     "abbr": "MIL",
+     "name": "Bucks",
+     "rating": -1.51,
+     "sd": 2.01
+    },
+    {
+     "abbr": "CHA",
+     "name": "Hornets",
+     "rating": -2.18,
+     "sd": 2.0
+    },
+    {
+     "abbr": "DAL",
+     "name": "Mavericks",
+     "rating": -2.99,
+     "sd": 2.02
+    },
+    {
+     "abbr": "CHI",
+     "name": "Bulls",
+     "rating": -3.34,
+     "sd": 1.99
+    },
+    {
+     "abbr": "BKN",
+     "name": "Nets",
+     "rating": -4.24,
+     "sd": 2.05
+    },
+    {
+     "abbr": "UTA",
+     "name": "Jazz",
+     "rating": -5.06,
+     "sd": 2.01
+    },
+    {
+     "abbr": "IND",
+     "name": "Pacers",
+     "rating": -5.55,
+     "sd": 1.99
+    },
+    {
+     "abbr": "NOP",
+     "name": "Pelicans",
+     "rating": -6.55,
+     "sd": 1.97
+    },
+    {
+     "abbr": "SAC",
+     "name": "Kings",
+     "rating": -6.87,
+     "sd": 2.01
+    },
+    {
+     "abbr": "WAS",
+     "name": "Wizards",
+     "rating": -7.71,
+     "sd": 2.0
+    }
+   ]
+  }
+ }
+}

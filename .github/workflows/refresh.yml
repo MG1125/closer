@@ -1,0 +1,95 @@
+# Refreshes Closer's data and publishes the app to GitHub Pages (free, no Netlify credits).
+#   full:    model + live sportsbook odds (data.js), NBA points props (props.js), Kalshi (markets.js)
+#   markets: Kalshi prices and S&P / Nasdaq fair values only; data.js and props.js are copied from
+#            the live site first so a markets run never rolls them back.
+# One-time setup in this repo: Settings > Pages > Source: GitHub Actions, and
+# Settings > Secrets and variables > Actions > New repository secret ODDS_API_KEY.
+# Times are UTC (Eastern winter time + 5).
+name: refresh
+on:
+  schedule:
+    - cron: "17 16 * * *"        # full, 11:17 am ET
+    - cron: "17 22 * * *"        # full, 5:17 pm ET, before NBA tip-off
+    - cron: "47 14-20 * * 1-5"   # markets, 9:47 am to 3:47 pm ET on weekdays
+    - cron: "47 16 * * 0"        # markets, 11:47 am ET Sundays, before the early NFL games
+  push:
+    branches: [main]
+    paths: ["web/**", "engine/**", ".github/workflows/refresh.yml"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full or markets"
+        type: choice
+        options: [full, markets]
+        default: full
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then m=full
+          elif [ "${{ github.event.schedule }}" = "17 16 * * *" ] || [ "${{ github.event.schedule }}" = "17 22 * * *" ]; then m=full
+          else m=markets; fi
+          echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "Mode: $m"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/pyproject.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -e "engine[dev,markets]" certifi
+      - name: Keep the ESPN box scores between runs
+        uses: actions/cache@v4
+        with:
+          path: engine/data/cache
+          key: espn-${{ github.run_id }}
+          restore-keys: espn-
+      - name: Start from what is live now
+        run: |
+          for f in data.js markets.js props.js; do
+            curl -fsSL "${{ steps.pages.outputs.base_url }}/$f" -o "/tmp/$f" && grep -q "window.CLOSER_" "/tmp/$f" && cp "/tmp/$f" "web/$f" || echo "no live $f yet"
+          done
+      - name: Model, live odds and props
+        if: steps.mode.outputs.mode == 'full'
+        working-directory: engine
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python -m closer.cli data
+          python -m pytest -q tests | tail -3
+          if [ -n "$ODDS_API_KEY" ]; then python -m closer.cli feed --live; else python -m closer.cli feed; fi
+          if [ -n "$ODDS_API_KEY" ]; then python -m closer.cli props || echo "props skipped this time"; fi
+      - name: App tests
+        if: steps.mode.outputs.mode == 'full'
+        run: node --test --test-reporter=tap web/tests/odds.test.js | tail -8
+      - name: Kalshi and S&P / Nasdaq
+        working-directory: engine
+        run: python -m closer.markets || echo "markets skipped this time"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

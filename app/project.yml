@@ -1,0 +1,30 @@
+# XcodeGen spec: `brew install xcodegen && cd app && xcodegen` creates Closer.xcodeproj
+name: Closer
+options:
+  bundleIdPrefix: com.thecolonialduck
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+targets:
+  Closer:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: Closer
+    scheme: {}           # generate a shared "Closer" scheme so xcodebuild -scheme works
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.thecolonialduck.closer
+        PRODUCT_NAME: Closer
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Closer
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.sports
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
+        CODE_SIGN_STYLE: Automatic
