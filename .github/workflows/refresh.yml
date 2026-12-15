@@ -81,6 +81,28 @@ jobs:
       - name: Kalshi and S&P / Nasdaq
         working-directory: engine
         run: python -m closer.markets || echo "markets skipped this time"
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
+          import json, re
+          def load(name):
+              try:
+                  t = open(f"web/{name}").read()
+                  return json.loads(re.sub(r"^[^=]*=\s*", "", t.strip()).rstrip(";"))
+              except Exception:
+                  return None
+          d, m, p = load("data.js"), load("markets.js"), load("props.js")
+          print(f"### Closer refresh ({'${{ steps.mode.outputs.mode }}'})")
+          if d:
+              g = d["slate"]["games"]
+              print(f"- Model: {len(g)} games, built {d['slate']['generated_at']}; books: {sorted({x.get('book','') for x in g})}")
+          if m:
+              print(f"- Kalshi: {len(m.get('games', []))} games, {len(m.get('index', []))} index events, {m.get('generated_at')}")
+          if p:
+              n = sum(len(x['players']) for x in p.get('games', []))
+              print(f"- Props: {n} players in {len(p.get('games', []))} games, {p.get('credits_used')} Odds API credits. {p.get('note') or ''}")
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
