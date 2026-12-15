@@ -641,9 +641,15 @@ def build(api_key: str | None = None, web: Path = WEB, dry_run: bool = False, ge
 
 
 def _clean(e: Exception) -> str:
-    """An error message safe to publish: no API key, one line, short."""
-    msg = re.sub(r"apiKey=[^&\s]+", "apiKey=…", f"{type(e).__name__}: {e}")
-    return " ".join(msg.split())[:160]
+    """An error message safe to publish: no API key, one line, short, with where it happened."""
+    import traceback
+    where = ""
+    tb = traceback.extract_tb(e.__traceback__) if e.__traceback__ else []
+    if tb:
+        f = tb[-1]
+        where = f" at {Path(f.filename).name}:{f.lineno} in {f.name}"
+    msg = re.sub(r"apiKey=[^&\s]+", "apiKey=…", f"{type(e).__name__}: {e}{where}")
+    return " ".join(msg.split())[:200]
 
 
 def _price(key: str, get, today) -> dict:
