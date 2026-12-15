@@ -355,6 +355,7 @@ def load_model():
 
 
 # ------------------------------------------------------------------ live: this season's box scores (ESPN)
+DIAG: dict = {}      # what the last live run saw, published with props.js so a bad refresh can be read from the page
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={ymd}"
 ESPN_SUM = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}"
 ODDS_EVENTS = "https://api.the-odds-api.com/v4/sports/basketball_nba/events"
@@ -431,7 +432,7 @@ def espn_season_logs(today: date | None = None, get=None, verbose: bool = True) 
     season = season_label(today)
     d, end = date(season - 1, 10, 1), today - timedelta(days=1)
     CACHE.mkdir(parents=True, exist_ok=True)
-    rows, n_new, n_bad = [], 0, 0
+    rows, n_new, n_bad, first_bad = [], 0, 0, None
     while d <= end:
         ymd = d.strftime("%Y%m%d")
         hit = CACHE / f"espn_NBA_{ymd}.json"
@@ -442,26 +443,34 @@ def espn_season_logs(today: date | None = None, get=None, verbose: bool = True) 
             if d < today - timedelta(days=1):
                 hit.write_text(json.dumps(sb))
         for ev in sb.get("events", []):
-            if ev.get("season", {}).get("type", 2) != 2:
-                continue
-            comp = ev["competitions"][0]
-            if not comp["status"]["type"]["completed"]:
-                continue
-            side = {c["homeAway"]: fix.get(c["team"]["abbreviation"], c["team"]["abbreviation"]) for c in comp["competitors"]}
-            box = CACHE / f"espn_nba_box_{ev['id']}.json"
             try:
+                if ev.get("season", {}).get("type", 2) != 2:
+                    continue
+                comp = ev["competitions"][0]
+                if not comp["status"]["type"]["completed"]:
+                    continue
+                eid = ev.get("id") or comp.get("id")
+                if not eid:
+                    raise KeyError(f"no id (event keys {sorted(ev)[:8]})")
+                side = {c["homeAway"]: fix.get(c["team"]["abbreviation"], c["team"]["abbreviation"]) for c in comp["competitors"]}
+                box = CACHE / f"espn_nba_box_{eid}.json"
                 if box.exists():
                     js = json.loads(box.read_text())
                 else:
-                    js = get(ESPN_SUM.format(eid=ev["id"]))
+                    js = get(ESPN_SUM.format(eid=eid))
                     box.write_text(json.dumps({"boxscore": js.get("boxscore", {})}))
                     n_new += 1
-                rows += parse_box(js, pd.Timestamp(d), season, ev["id"], side["home"], side["away"])
-            except Exception as e:                    # one bad box score shouldn't sink the refresh
+                got = parse_box(js, pd.Timestamp(d), season, eid, side["home"], side["away"])
+                if not got:
+                    raise ValueError("box score had no players")
+                rows += got
+            except Exception as e:                    # one bad game shouldn't sink the refresh
                 n_bad += 1
+                first_bad = first_bad or f"{ymd}: {_clean(e)}"
                 if verbose:
-                    print(f"ESPN box score {ev['id']} skipped: {type(e).__name__}: {e}")
+                    print(f"ESPN game on {ymd} skipped: {_clean(e)}")
         d += timedelta(days=1)
+    DIAG["espn"] = {"player_rows": len(rows), "new_box_scores": n_new, "skipped_games": n_bad, "first_skip": first_bad}
     if verbose:
         print(f"ESPN: {len(rows)} player rows this season ({n_new} new box scores fetched, {n_bad} skipped)")
     return pd.DataFrame(rows)
@@ -625,6 +634,7 @@ def build(api_key: str | None = None, web: Path = WEB, dry_run: bool = False, ge
             import traceback
             traceback.print_exc()
             payload["note"] = f"Props failed on the last refresh ({_clean(e)}). Game lines are unaffected."
+            payload["diag"] = DIAG
     if dry_run:
         for gm in payload["games"]:
             print(f"\n{gm['away']} @ {gm['home']}  {gm['start']}")
@@ -656,8 +666,11 @@ def _price(key: str, get, today) -> dict:
     """Everything build() publishes about today's lines. Raises on failure; build() turns that into a note."""
     from . import live
     booster, meta = load_model()
-    payload: dict = {}
+    DIAG.clear()
+    payload: dict = {"diag": DIAG}
     logs = espn_season_logs(today=today, get=get)
+    if logs.empty:
+        raise RuntimeError("no box scores this season from ESPN")
     events, calls = fetch_prop_lines(key, get=get)
     games = None
     try:
