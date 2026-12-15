@@ -185,3 +185,16 @@ def test_espn_season_logs_uses_cache_and_skips_unfinished(tmp_path, monkeypatch)
     n = len(calls)
     props.espn_season_logs(today=today, get=get, verbose=False)
     assert len(calls) == n + 1                                 # only yesterday's scoreboard is fetched again
+
+
+def test_build_turns_a_failure_into_a_note_without_the_key(tmp_path, monkeypatch):
+    monkeypatch.setattr(props, "CACHE", tmp_path / "cache")
+
+    def get(url):
+        raise RuntimeError("boom at " + url)
+
+    if not (props.ART / "props_nba_model.txt").exists():
+        pytest.skip("props model not trained")
+    out = props.build(api_key="SECRETKEY123456789012", web=tmp_path, get=get, today=date(2026, 10, 3))
+    assert "Props failed" in out["note"] and "SECRETKEY" not in out["note"]
+    assert "SECRETKEY" not in (tmp_path / "props.js").read_text()

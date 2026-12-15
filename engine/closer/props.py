@@ -431,7 +431,7 @@ def espn_season_logs(today: date | None = None, get=None, verbose: bool = True) 
     season = season_label(today)
     d, end = date(season - 1, 10, 1), today - timedelta(days=1)
     CACHE.mkdir(parents=True, exist_ok=True)
-    rows, n_new = [], 0
+    rows, n_new, n_bad = [], 0, 0
     while d <= end:
         ymd = d.strftime("%Y%m%d")
         hit = CACHE / f"espn_NBA_{ymd}.json"
@@ -449,16 +449,21 @@ def espn_season_logs(today: date | None = None, get=None, verbose: bool = True) 
                 continue
             side = {c["homeAway"]: fix.get(c["team"]["abbreviation"], c["team"]["abbreviation"]) for c in comp["competitors"]}
             box = CACHE / f"espn_nba_box_{ev['id']}.json"
-            if box.exists():
-                js = json.loads(box.read_text())
-            else:
-                js = get(ESPN_SUM.format(eid=ev["id"]))
-                box.write_text(json.dumps({"boxscore": js.get("boxscore", {})}))
-                n_new += 1
-            rows += parse_box(js, pd.Timestamp(d), season, ev["id"], side["home"], side["away"])
+            try:
+                if box.exists():
+                    js = json.loads(box.read_text())
+                else:
+                    js = get(ESPN_SUM.format(eid=ev["id"]))
+                    box.write_text(json.dumps({"boxscore": js.get("boxscore", {})}))
+                    n_new += 1
+                rows += parse_box(js, pd.Timestamp(d), season, ev["id"], side["home"], side["away"])
+            except Exception as e:                    # one bad box score shouldn't sink the refresh
+                n_bad += 1
+                if verbose:
+                    print(f"ESPN box score {ev['id']} skipped: {type(e).__name__}: {e}")
         d += timedelta(days=1)
     if verbose:
-        print(f"ESPN: {len(rows)} player rows this season ({n_new} new box scores fetched)")
+        print(f"ESPN: {len(rows)} player rows this season ({n_new} new box scores fetched, {n_bad} skipped)")
     return pd.DataFrame(rows)
 
 
@@ -484,7 +489,11 @@ def fetch_prop_lines(api_key: str, get=None, hours: float = 30.0, now: datetime 
         if not (now <= t <= now + timedelta(hours=hours)):
             continue
         q = urllib.parse.urlencode({"apiKey": api_key, "regions": regions, "markets": market, "oddsFormat": "american"})
-        js = get(ODDS_EVENT.format(eid=ev["id"]) + "?" + q)
+        try:
+            js = get(ODDS_EVENT.format(eid=ev["id"]) + "?" + q)
+        except Exception as e:
+            print(f"lines for {ev.get('away_team')} at {ev.get('home_team')} unavailable: {_clean(e)}")
+            continue
         calls += 1
         out.append({"id": ev["id"], "start": ev["commence_time"], "home_team": ev["home_team"], "away_team": ev["away_team"],
                     "bookmakers": js.get("bookmakers", [])})
@@ -602,7 +611,6 @@ def price_today(events: list[dict], logs: pd.DataFrame, games: pd.DataFrame | No
 def build(api_key: str | None = None, web: Path = WEB, dry_run: bool = False, get=None, today: date | None = None) -> dict:
     """Price today's points lines and write web/props.js (window.CLOSER_PROPS)."""
     import os
-    from . import live
     key = api_key or os.environ.get("ODDS_API_KEY")
     now = datetime.now(timezone.utc)
     payload = {"generated_at": now.isoformat(timespec="seconds"), "games": [], "note": None}
@@ -611,21 +619,12 @@ def build(api_key: str | None = None, web: Path = WEB, dry_run: bool = False, ge
     elif not key:
         payload["note"] = "Player props need The Odds API key (ODDS_API_KEY in engine/.env)."
     else:
-        booster, meta = load_model()
-        logs = espn_season_logs(today=today, get=get)
-        events, calls = fetch_prop_lines(key, get=get)
-        games = None
         try:
-            games = live.fetch_odds("NBA", api_key=key)
-        except Exception as e:                       # game lines only sharpen the pace input
-            print("game lines unavailable:", e)
-        res = price_today(events, logs, games, booster, meta, today=today)
-        bt = meta["backtest"]
-        payload.update({"games": res["games"], "unmatched": res["unmatched"], "credits_used": calls + (3 if games is not None else 0),
-                        "model": {"version": meta["version"], "trained_through": meta["trained_through"],
-                                  "backtest": {k: bt[k] for k in ("n", "mae_model", "mae_last10", "logloss_model", "logloss_last10", "logloss_coinflip")}}})
-        if not events:
-            payload["note"] = "No NBA games with points lines in the next 30 hours."
+            payload.update(_price(key, get, today))
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            payload["note"] = f"Props failed on the last refresh ({_clean(e)}). Game lines are unaffected."
     if dry_run:
         for gm in payload["games"]:
             print(f"\n{gm['away']} @ {gm['home']}  {gm['start']}")
@@ -638,4 +637,32 @@ def build(api_key: str | None = None, web: Path = WEB, dry_run: bool = False, ge
     web.mkdir(parents=True, exist_ok=True)
     (web / "props.js").write_text("window.CLOSER_PROPS = " + json.dumps(payload, separators=(",", ":")) + ";\n")
     print(f"wrote {web / 'props.js'}: {sum(len(g['players']) for g in payload['games'])} players in {len(payload['games'])} games")
+    return payload
+
+
+def _clean(e: Exception) -> str:
+    """An error message safe to publish: no API key, one line, short."""
+    msg = re.sub(r"apiKey=[^&\s]+", "apiKey=…", f"{type(e).__name__}: {e}")
+    return " ".join(msg.split())[:160]
+
+
+def _price(key: str, get, today) -> dict:
+    """Everything build() publishes about today's lines. Raises on failure; build() turns that into a note."""
+    from . import live
+    booster, meta = load_model()
+    payload: dict = {}
+    logs = espn_season_logs(today=today, get=get)
+    events, calls = fetch_prop_lines(key, get=get)
+    games = None
+    try:
+        games = live.fetch_odds("NBA", api_key=key)
+    except Exception as e:                       # game lines only sharpen the pace input
+        print("game lines unavailable:", _clean(e))
+    res = price_today(events, logs, games, booster, meta, today=today)
+    bt = meta["backtest"]
+    payload.update({"games": res["games"], "unmatched": res["unmatched"], "credits_used": calls + (3 if games is not None else 0),
+                    "model": {"version": meta["version"], "trained_through": meta["trained_through"],
+                              "backtest": {k: bt[k] for k in ("n", "mae_model", "mae_last10", "logloss_model", "logloss_last10", "logloss_coinflip")}}})
+    if not events:
+        payload["note"] = "No NBA games with points lines in the next 30 hours."
     return payload
