@@ -8,8 +8,9 @@ JS, no build step, Braun plus glass) shows it on iPhone and Mac.
 
 - **On the Mac now:** open `web/index.html` (double-click in Finder). Works with no server.
 - **Live app:** GitHub Actions refreshes the data and publishes `web/` to GitHub Pages for free
-  (`.github/workflows/refresh.yml`): a full run at 11:17 am and 5:17 pm ET (model, live odds,
-  NBA points props, Kalshi) and a Kalshi-only run hourly while the stock market is open. One-time
+  (`.github/workflows/refresh.yml`): a full run at 5:17 pm ET daily and 11:17 am ET Sundays
+  (model, live odds, NBA points props, Kalshi; about 450 Odds API credits a month) and a free
+  Kalshi-only run hourly while the stock market is open. Pushes publish code in Kalshi-only mode. One-time
   setup in the repo: Settings > Pages > Source: GitHub Actions, and a repository secret
   `ODDS_API_KEY`. Run it any time from Actions > refresh > Run workflow.
 - **Other hosted copies of the page** (the Netlify site) read their data from the GitHub Pages

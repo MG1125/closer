@@ -1,17 +1,21 @@
 # Refreshes Closer's data and publishes the app to GitHub Pages (free, no Netlify credits).
-#   full:    model + live sportsbook odds (data.js), NBA points props (props.js), Kalshi (markets.js)
+#   full:    model + live sportsbook odds (data.js), NBA points props (props.js), Kalshi (markets.js).
+#            Run one by hand any time: Actions > refresh > Run workflow.
 #   markets: Kalshi prices and S&P / Nasdaq fair values only; data.js and props.js are copied from
 #            the live site first so a markets run never rolls them back.
 # One-time setup in this repo: Settings > Pages > Source: GitHub Actions, and
 # Settings > Secrets and variables > Actions > New repository secret ODDS_API_KEY.
 # Times are UTC (Eastern winter time + 5).
+# Odds API budget (free tier, 500 credits a month): a full run costs 6 credits for game odds plus
+# one per NBA game with points lines, so full runs are once a day before tip-off plus Sunday
+# morning for the early NFL games, about 450 a month. Kalshi-only runs and pushes cost nothing.
 name: refresh
 on:
   schedule:
-    - cron: "17 16 * * *"        # full, 11:17 am ET
-    - cron: "17 22 * * *"        # full, 5:17 pm ET, before NBA tip-off
+    - cron: "17 22 * * *"        # full, 5:17 pm ET daily, before NBA tip-off and night games
+    - cron: "17 16 * * 0"        # full, 11:17 am ET Sundays, before the early NFL games
     - cron: "47 14-20 * * 1-5"   # markets, 9:47 am to 3:47 pm ET on weekdays
-    - cron: "47 16 * * 0"        # markets, 11:47 am ET Sundays, before the early NFL games
+    - cron: "47 15 * * 0"        # markets, 10:47 am ET Sundays
   push:
     branches: [main]
     paths: ["web/**", "engine/**", ".github/workflows/refresh.yml"]
@@ -39,8 +43,8 @@ jobs:
         id: mode
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then m=full
-          elif [ "${{ github.event.schedule }}" = "17 16 * * *" ] || [ "${{ github.event.schedule }}" = "17 22 * * *" ]; then m=full
+          elif [ "${{ github.event_name }}" = "push" ]; then m=markets      # code changes publish without spending odds credits
+          elif [ "${{ github.event.schedule }}" = "17 22 * * *" ] || [ "${{ github.event.schedule }}" = "17 16 * * 0" ]; then m=full
           else m=markets; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "Mode: $m"
       - id: pages

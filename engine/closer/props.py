@@ -662,9 +662,18 @@ def _clean(e: Exception) -> str:
     return " ".join(msg.split())[:200]
 
 
+def slate_lines(path: Path = ROOT.parent / "feed" / "slate.json") -> pd.DataFrame | None:
+    """Today's NBA spreads and totals from the game feed, so props cost no extra Odds API credits."""
+    try:
+        g = pd.DataFrame([x for x in json.loads(path.read_text())["games"] if x.get("sport") == "NBA"])
+        return g[["home", "away", "spread_home", "total"]].dropna() if len(g) else None
+    except Exception as e:
+        print("game lines unavailable:", _clean(e))
+        return None
+
+
 def _price(key: str, get, today) -> dict:
     """Everything build() publishes about today's lines. Raises on failure; build() turns that into a note."""
-    from . import live
     booster, meta = load_model()
     DIAG.clear()
     payload: dict = {"diag": DIAG}
@@ -672,14 +681,10 @@ def _price(key: str, get, today) -> dict:
     if logs.empty:
         raise RuntimeError("no box scores this season from ESPN")
     events, calls = fetch_prop_lines(key, get=get)
-    games = None
-    try:
-        games = live.fetch_odds("NBA", api_key=key)
-    except Exception as e:                       # game lines only sharpen the pace input
-        print("game lines unavailable:", _clean(e))
+    games = slate_lines()                        # the feed already paid for today's spreads and totals
     res = price_today(events, logs, games, booster, meta, today=today)
     bt = meta["backtest"]
-    payload.update({"games": res["games"], "unmatched": res["unmatched"], "credits_used": calls + (3 if games is not None else 0),
+    payload.update({"games": res["games"], "unmatched": res["unmatched"], "credits_used": calls,
                     "model": {"version": meta["version"], "trained_through": meta["trained_through"],
                               "backtest": {k: bt[k] for k in ("n", "mae_model", "mae_last10", "logloss_model", "logloss_last10", "logloss_coinflip")}}})
     if not events:
